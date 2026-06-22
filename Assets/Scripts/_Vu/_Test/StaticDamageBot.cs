@@ -8,7 +8,7 @@ public class StaticDamageBot : MonoBehaviour,IDamageable
     [SerializeField] private float attackCooldown = 1.5f;
     [SerializeField] private LayerMask playerLayer;
     public int currentHealth = 100;
-
+    
     private float cooldownTimer;
 
     private void Update()

@@ -9,11 +9,13 @@ public class AnimationWeaponBridge : MonoBehaviour
     {
         _weapon = GetComponentInParent<WeaponController>();
     }
-    public void SpawnSlash()
+    public void TriggerEventAttackAnimation()
     {
+        if (_weapon == null) return;
+
         if (_weapon.StateMachine.CurrentState is WeaponAttackState attackState)
         {
-            attackState.SpawnSlash();
+            attackState.TriggerAttackCollider();
         }
     }
     public void FinishWeaponAttackAnimation()

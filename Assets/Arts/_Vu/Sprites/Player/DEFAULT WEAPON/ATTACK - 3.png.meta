@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 5d4cb3370d74f9347bedb73dff1a1695
+guid: 6166d6defd90beb4f9389efd557d7e82
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -17,9 +17,6 @@ TextureImporter:
   - first:
       213: -531805271330469744
     second: ATTACK - 3_4
-  - first:
-      213: -8266929811955853813
-    second: ATTACK - 3_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -224,33 +221,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: ATTACK - 3_5
-      rect:
-        serializedVersion: 2
-        x: 500
-        y: 0
-        width: 100
-        height: 100
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b06d847d227f54d80800000000000000
-      internalID: -8266929811955853813
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: f13229bda14b9f447aef572219b77627
+    spriteID: fd93b4ed3c3ddac4baa521f56c0e5e66
     internalID: 0
     vertices: []
     indices: 
@@ -267,7 +242,6 @@ TextureImporter:
       ATTACK - 3_2: 925388525657027290
       ATTACK - 3_3: 5942325316933587449
       ATTACK - 3_4: -531805271330469744
-      ATTACK - 3_5: -8266929811955853813
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,67 +1,65 @@
 using UnityEngine;
-using static UnityEngine.RuleTile.TilingRuleOutput;
-
 
 public class PlayerRunState : State<PlayerController>
 {
+    private PlayerMovement movementFeature;
+    private PlayerStats statsFeature;
+    private SpriteRenderer playerSprite; 
+
     public override void Enter()
     {
-        if (Owner.GetFeature<PlayerMovement>() == null) return;
         base.Enter();
+        movementFeature = Owner.GetFeature<PlayerMovement>();
+        statsFeature = Owner.GetFeature<PlayerStats>();
+
+        
+        playerSprite = Owner.GetComponentInChildren<SpriteRenderer>();
+
+        if (movementFeature == null) return;
         Owner.Anim.CrossFadeInFixedTime("Run", 0.1f);
     }
 
     public override void Update()
     {
-        if (Owner.GetFeature<PlayerMovement>() == null) return;
+        if (movementFeature == null) return;
         base.Update();
-        Vector2 input = Owner.PlayerInputHandler.MoveInput;
-        if (input == Vector2.zero) 
+
+        if (Owner.PlayerInputHandler.AttackTriggered)
         {
-            StateMachine.ChangeState<PlayerIdleState>();
+            StateMachine.ChangeState<PlayerAttackState>();
+            return;
         }
 
-        var stats = Owner.GetFeature<PlayerStats>();
-        float moveSpeed = stats != null ? stats.MaxMoveSpeed : 5f;
-        Owner.GetFeature<PlayerMovement>()?.SetMovement(input, moveSpeed);
+        Vector2 input = Owner.PlayerInputHandler.MoveInput;
+        if (input == Vector2.zero)
+        {
+            StateMachine.ChangeState<PlayerIdleState>();
+            return;
+        }
+
+        float moveSpeed = statsFeature != null ? statsFeature.MaxMoveSpeed : 5f;
+        movementFeature.SetMovement(input, moveSpeed);
     }
 
     public override void FixedUpdate()
     {
-        if (Owner.GetFeature<PlayerMovement>() == null) return;
+        if (movementFeature == null) return;
         base.FixedUpdate();
         CheckIfShouldFlip();
     }
 
     private void CheckIfShouldFlip()
     {
-        if (Owner.PlayerInputHandler == null) return;
+        if (Owner.PlayerInputHandler == null || playerSprite == null) return;
 
         float moveInputX = Owner.PlayerInputHandler.MoveInput.x;
-
         if (moveInputX != 0)
         {
-            if (moveInputX > 0 && !Owner.IsFacingRight)
-            {
-                Flip();
-            }
+          
+            playerSprite.flipX = (moveInputX > 0);
 
-            else if (moveInputX < 0 && Owner.IsFacingRight)
-            {
-                Flip();
-            }
+           
+            Owner.IsFacingRight = (moveInputX < 0);
         }
-    }
-    public void Flip()
-    {
-        if (StateMachine.CurrentState is PlayerHurtState || StateMachine.CurrentState is PlayerDieState)
-        {
-            return;
-        }
-        Owner.IsFacingRight = !Owner.IsFacingRight;
-
-        Vector3 scale = Owner.transform.localScale;
-        scale.x *= -1;
-        Owner.transform.localScale = scale;
     }
 }

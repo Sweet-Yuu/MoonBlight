@@ -23,6 +23,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Direction",
+                    "type": "Value",
+                    "id": "18c0afa4-e4b1-4f7d-85a4-1f544b4e5c71",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
                 }
             ],
             "bindings": [
@@ -95,7 +104,7 @@
                 {
                     "name": "up",
                     "id": "81aff502-a415-4d69-a22e-e65285405b47",
-                    "path": "",
+                    "path": "<Gamepad>/leftStick/up",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
@@ -106,7 +115,7 @@
                 {
                     "name": "down",
                     "id": "2524a3fa-bbc6-4814-8ed7-1a27415248f9",
-                    "path": "",
+                    "path": "<Gamepad>/leftStick/down",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
@@ -117,7 +126,7 @@
                 {
                     "name": "left",
                     "id": "6cc70627-39ff-49e8-9a8f-961570703cc6",
-                    "path": "",
+                    "path": "<Gamepad>/leftStick/left",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
@@ -128,7 +137,7 @@
                 {
                     "name": "right",
                     "id": "22babe60-6a09-4bcc-aff8-c7aa29d59841",
-                    "path": "",
+                    "path": "<Gamepad>/leftStick/right",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
@@ -150,11 +159,33 @@
                 {
                     "name": "",
                     "id": "6087cebc-1a38-4cce-83a3-8eb17e160c5f",
-                    "path": "<Gamepad>/buttonNorth",
+                    "path": "<Gamepad>/rightShoulder",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
                     "action": "Attack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c6f10217-8539-4437-b258-77afd9e7ef34",
+                    "path": "<Mouse>/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";KeyBoard & Mouse",
+                    "action": "Direction",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "01916c3b-20bc-49af-b0be-266fcbf5ec8e",
+                    "path": "<Gamepad>/rightStick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "Direction",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

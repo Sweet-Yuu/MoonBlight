@@ -2,106 +2,77 @@
 
 public class WeaponAttack : FeatureBase<WeaponController>
 {
-    [Header("Visual & Spawn")]
-    [SerializeField] private GameObject[] slashEffectPrefabs;
-    [SerializeField] private Transform attackPoint;
+    [Header("Combo Hitboxes")]
+    [SerializeField] private WeaponHitbox[] comboHitboxes;
 
-    [Header("Settings")]
-    [SerializeField] private float slashRadius = 1.2f;
+    [Header("Combo Settings")]
     [SerializeField] private float comboResetTime = 0.8f;
     [SerializeField] private int comboMax = 3;
 
-    [SerializeField] private LayerMask interactableLayers;
-
-    private int _comboIndex = 1;
+    private int _comboIndex = 0;
     private float _lastAttackTime;
+    private int _activeHitboxIndex = -1;
 
     public int ComboIndex => _comboIndex;
-    public GameObject[] SlashPrefabs => slashEffectPrefabs;
-    public Transform SlashSpawnCenter => attackPoint;
-    public float SlashRadius => slashRadius;
 
-    public override void UpdateFeature()
+    public override void InitializeFeature(WeaponController owner)
     {
-        if (Owner.PlayerInputHandler == null) return;
+        base.InitializeFeature(owner);
 
-        if (Owner.PlayerInputHandler.AttackTriggered)
+        if (comboHitboxes != null)
         {
-            Owner.PlayerInputHandler.ConsumeAttack();
-
-            if (Time.time - _lastAttackTime > comboResetTime)
+            foreach (var hitbox in comboHitboxes)
             {
-                _comboIndex = 0;
-            }
-
-            _comboIndex++;
-            if (_comboIndex > comboMax)
-            {
-                _comboIndex = 1;
-            }
-
-            _lastAttackTime = Time.time;
-
-            Owner.StateMachine.ChangeState<WeaponAttackState>();
-        }
-    }
-
-    public void SpawnSlash()
-    {
-        
-        if (slashEffectPrefabs == null || slashEffectPrefabs.Length == 0) return;
-
-        Vector3 center = attackPoint != null ? attackPoint.position : Owner.transform.position;
-        Collider2D[] hitColliders = Physics2D.OverlapCircleAll(center, slashRadius, interactableLayers);
-
-        Vector3 targetDirection = Owner.transform.right.normalized;
-        float closestDistance = Mathf.Infinity;
-
-        foreach (Collider2D collider in hitColliders)
-        {
-            if (collider.TryGetComponent(out IDamageable damageable))
-            {
-                float distance = Vector2.Distance(center, collider.transform.position);
-                if (distance < closestDistance)
+                if (hitbox != null)
                 {
-                    closestDistance = distance;
-                    targetDirection = (collider.transform.position - center).normalized;
+                    hitbox.Initialize(Owner);
                 }
             }
         }
+    }
 
-        
-        Vector3 spawnPos = center + (targetDirection * slashRadius);
-
-        
-        int effectIndex = _comboIndex - 1;
-
-        
-        if (effectIndex >= 0 && effectIndex < slashEffectPrefabs.Length)
+    public void HandleComboLogic()
+    {
+        if (Time.time - _lastAttackTime > comboResetTime)
         {
-            GameObject selectedPrefab = slashEffectPrefabs[effectIndex];
-
-            if (selectedPrefab != null)
-            {
-                
-                GameObject slash = Object.Instantiate(selectedPrefab, spawnPos, Quaternion.identity);
-                slash.transform.right = targetDirection;
-            }
+            _comboIndex = 0;
         }
 
-        
-        foreach (Collider2D collider in hitColliders)
+        _comboIndex++;
+        if (_comboIndex > comboMax)
         {
-            if (collider.TryGetComponent(out IDamageable damageable))
+            _comboIndex = 1;
+        }
+
+        _activeHitboxIndex = _comboIndex - 1;
+        _lastAttackTime = Time.time;
+    }
+
+    public void CheckAttackCollider()
+    {
+        if (comboHitboxes == null || comboHitboxes.Length == 0) return;
+
+        if (_activeHitboxIndex >= 0 && _activeHitboxIndex < comboHitboxes.Length)
+        {
+            if (comboHitboxes[_activeHitboxIndex] != null)
             {
-                damageable.TakeDamaged(Owner.PlayerStats);
+                comboHitboxes[_activeHitboxIndex].EnableHitbox();
             }
         }
     }
-    private void OnDrawGizmosSelected()
+
+    public void StopAllAttackColliders()
     {
-        Vector3 center = attackPoint != null ? attackPoint.position : transform.position;
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(center, slashRadius);
+        if (comboHitboxes == null) return;
+
+        foreach (var hitbox in comboHitboxes)
+        {
+            if (hitbox != null)
+            {
+                hitbox.DisableHitbox();
+            }
+        }
+
+        _activeHitboxIndex = -1;
     }
 }

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 3b60fee5fef52064babc1c515242b84d
+guid: 3901e82048215ec40ad17d03636e3c2e
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -17,12 +17,6 @@ TextureImporter:
   - first:
       213: 3794407335181357335
     second: ATTACK - 2_4
-  - first:
-      213: 6233184516786488228
-    second: ATTACK - 2_5
-  - first:
-      213: 3020806038713649782
-    second: ATTACK - 2_6
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -227,55 +221,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: ATTACK - 2_5
-      rect:
-        serializedVersion: 2
-        x: 500
-        y: 0
-        width: 100
-        height: 100
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4a3068e0b48b08650800000000000000
-      internalID: 6233184516786488228
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ATTACK - 2_6
-      rect:
-        serializedVersion: 2
-        x: 600
-        y: 0
-        width: 100
-        height: 100
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 67ac1e8561f0ce920800000000000000
-      internalID: 3020806038713649782
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 6bd7affef1095114397e70da3297fc4f
+    spriteID: 444af9610d32e9241ab7f3aa08a1a678
     internalID: 0
     vertices: []
     indices: 
@@ -292,8 +242,6 @@ TextureImporter:
       ATTACK - 2_2: 149839654367795298
       ATTACK - 2_3: -7582979024894997377
       ATTACK - 2_4: 3794407335181357335
-      ATTACK - 2_5: 6233184516786488228
-      ATTACK - 2_6: 3020806038713649782
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

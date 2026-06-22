@@ -16,6 +16,9 @@ public class PlayerController : Entity<PlayerController>
     public PlayerInputHandler PlayerInputHandler { get; private set; }
     public PlayerStats PlayerStats { get; private set; }
 
+    private WeaponController _weapon;
+    public StateMachine<WeaponController> WeaponStateMachine => _weapon != null ? _weapon.StateMachine : null;
+    
 
     public bool IsFacingRight = false;
     protected override void RegisterStates()
@@ -24,6 +27,8 @@ public class PlayerController : Entity<PlayerController>
         StateMachine.RegisterState(new PlayerRunState());
         StateMachine.RegisterState(new PlayerHurtState());
         StateMachine.RegisterState(new PlayerDieState());
+        StateMachine.RegisterState(new PlayerAttackState());
+        
     }
 
     protected override void OnStart()
@@ -43,6 +48,10 @@ public class PlayerController : Entity<PlayerController>
     protected override void OnUpdate()
     {
         //CheckIfShouldFlip();
+    }
+    public void SetupWeapon(WeaponController weapon)
+    {
+        _weapon = weapon;
     }
 }
 

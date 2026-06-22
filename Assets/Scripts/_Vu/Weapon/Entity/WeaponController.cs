@@ -7,7 +7,7 @@ public class WeaponController : Entity<WeaponController>
     public SpriteRenderer Sprite { get; private set; }
     public PlayerInputHandler PlayerInputHandler { get; private set; }
     public PlayerStats PlayerStats { get; private set; }
-
+ 
     protected override void RegisterStates()
     {
         base.RegisterStates();

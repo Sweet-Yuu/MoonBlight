@@ -1,48 +1,34 @@
+using UnityEngine;
+
 public class WeaponAttackState : State<WeaponController>
 {
-    private bool _animationFinished;
     private WeaponAttack _attack;
+    private bool _isFinished;
 
     public override void Enter()
     {
         base.Enter();
-
-        _animationFinished = false;
+        _isFinished = false;
         _attack = Owner.GetFeature<WeaponAttack>();
-
-        int combo = _attack != null ? _attack.ComboIndex : 1;
-
-        Owner.Anim.speed = Owner.PlayerStats != null
-            ? Owner.PlayerStats.MaxAttackSpeed
-            : 1f;
-
-        Owner.Anim.CrossFadeInFixedTime($"Attack{combo}", 0.05f);
-    }
-
-    public override void Exit()
-    {
-        base.Exit();
-
-        Owner.Anim.speed = 1f;
     }
 
     public override void Update()
     {
         base.Update();
-
-        if (_animationFinished)
-        {
-            StateMachine.ChangeState<WeaponIdleState>();
-        }
     }
 
-    public void SpawnSlash()
+    public void TriggerAttackCollider()
     {
-        _attack?.SpawnSlash();
+        _attack?.CheckAttackCollider();
     }
 
     public void FinishAnimation()
     {
-        _animationFinished = true;
+        _isFinished = true;
+    }
+
+    public bool IsAnimationFinished()
+    {
+        return _isFinished;
     }
 }
