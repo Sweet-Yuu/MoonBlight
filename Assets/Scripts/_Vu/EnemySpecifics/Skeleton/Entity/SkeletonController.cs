@@ -1,7 +1,7 @@
 using UnityEngine;
 
 
-public class SkeletonController : MonoBehaviour
+public class SkeletonController : EnemyController
 {
     
 }
